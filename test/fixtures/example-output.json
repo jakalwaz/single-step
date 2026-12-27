@@ -1,0 +1,10 @@
+{
+  "swap": "after swap_wrong: x=3 y=7\nafter swap:       x=7 y=3\n",
+  "recursion": "5! = 120\n0 1 1 2 3 5 8 13 \n",
+  "bubble-sort": "1 3 7 19 25 42 60 88 \n",
+  "linked-list": "50 -> 40 -> 30 -> 20 -> 10 -> NULL\n10 -> 20 -> 30 -> 40 -> 50 -> NULL\n",
+  "bst": "20 30 40 50 60 70 80 \nheight = 3\n",
+  "matrix-cache": "by rows:    31744\nby columns: 31744\n",
+  "string-reverse": "stressed -> desserts\n",
+  "hash-table": "get(6)  = 1000\nget(27) = 81\nget(4)  = -1\n"
+}

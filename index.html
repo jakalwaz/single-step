@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Step</title>
+<meta name="description" content="Write C, compile it to real 32-bit ARM machine code, and run it one instruction at a time, forwards or backwards.">
+<meta name="theme-color" content="#2342e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232342e8'/%3E%3Cpath d='M3 3h4v4H3z' fill='%23fff'/%3E%3Cpath d='M9 9h4v4H9z' fill='%23ffd21f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-tab="memory">
+<header>
+  <h1>Single Step</h1>
+  <label class="pick"><span>Program</span><select id="example"></select></label>
+  <fieldset class="seg" id="opt">
+    <legend>Compile</legend>
+    <label title="Every variable lives in memory. Easiest to follow."><input type="radio" name="opt" value="0" checked>Simple</label>
+    <label title="Variables live in registers where possible, as with gcc -O1."><input type="radio" name="opt" value="1">Optimized</label>
+  </fieldset>
+  <button type="button" id="share">Copy link</button>
+</header>
+
+<main>
+  <section class="code" data-panel="code" aria-label="C code">
+    <div class="head"><h2>C</h2><p id="hint">Edit it, or click a line number to stop there.</p></div>
+    <div class="editor" id="editor">
+      <div class="gutter" id="gutter"></div>
+      <div class="page">
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" aria-label="C source code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </div>
+    <div id="problem" role="alert" hidden></div>
+    <div class="out"><h2>Output</h2><pre id="output" tabindex="0"></pre></div>
+  </section>
+
+  <section class="asm" data-panel="asm" aria-label="ARM instructions">
+    <div class="head"><h2>ARM</h2><p id="next"></p></div>
+    <div id="asm" class="scroll" tabindex="0"></div>
+  </section>
+
+  <section class="memory" data-panel="memory" aria-label="Memory">
+    <div class="head"><h2>Memory</h2><label class="check"><input type="checkbox" id="addresses">Addresses</label></div>
+    <div id="memory" class="scroll" tabindex="0"></div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" data-to="code" class="small">C</button>
+    <button role="tab" data-to="asm" class="small">ARM</button>
+    <button role="tab" data-to="memory" class="small">Memory</button>
+    <button role="tab" data-to="registers">Registers</button>
+    <button role="tab" data-to="cache">Cache</button>
+    <button role="tab" data-to="pipeline">Pipeline</button>
+  </div>
+  <section class="lower scroll" data-panel="registers" id="registers" role="tabpanel" aria-label="Registers" tabindex="0"></section>
+  <section class="lower scroll" data-panel="cache" id="cache" role="tabpanel" aria-label="Cache" tabindex="0"></section>
+  <section class="lower scroll" data-panel="pipeline" id="pipeline" role="tabpanel" aria-label="Pipeline" tabindex="0"></section>
+</main>
+
+<footer>
+  <div class="run">
+    <button type="button" id="first" class="icon"><svg viewBox="0 0 20 20"><path d="M4 4v12M16 4l-9 6 9 6z"/></svg></button>
+    <button type="button" id="back" class="icon"><svg viewBox="0 0 20 20"><path d="M14 4l-9 6 9 6z"/></svg></button>
+    <button type="button" id="play" class="icon main"></button>
+    <button type="button" id="forward" class="icon"><svg viewBox="0 0 20 20"><path d="M6 4l9 6-9 6z"/></svg></button>
+    <button type="button" id="last" class="icon"><svg viewBox="0 0 20 20"><path d="M16 4v12M4 4l9 6-9 6z"/></svg></button>
+  </div>
+  <fieldset class="seg" id="unit">
+    <legend>Step by</legend>
+    <label><input type="radio" name="unit" value="line" checked>C line</label>
+    <label><input type="radio" name="unit" value="step">Instruction</label>
+  </fieldset>
+  <label class="speed"><span>Speed</span><input type="range" id="speed" min="0" max="100" value="22"></label>
+  <p id="where" aria-live="off"></p>
+  <div class="time">
+    <canvas id="skyline" aria-hidden="true"></canvas>
+    <input type="range" id="scrub" min="0" max="1" value="0" aria-label="Position in the run">
+  </div>
+</footer>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>
